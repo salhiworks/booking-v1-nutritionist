@@ -19,7 +19,7 @@ export function Location() {
           {loading ? (
             <div className="grid grid-cols-2 sm:grid-cols-4" aria-hidden="true">
               {Array.from({ length: 8 }, (_, i) => (
-                <div key={i} className={`aspect-[3/2] sm:aspect-square ${dark(i) ? 'bg-sage' : 'bg-band'}`} />
+                <div key={i} className={`aspect-[3/2] sm:aspect-square ${tone(i)}`} />
               ))}
             </div>
           ) : !known ? (
@@ -29,8 +29,8 @@ export function Location() {
               {days.map((d, i) => (
                 <li
                   key={d.dow}
-                  className={`flex aspect-[3/2] min-w-0 flex-col justify-between p-4 sm:aspect-square sm:p-5 xl:p-6 ${
-                    d.isToday ? 'bg-squash' : dark(i) ? 'bg-sage' : 'bg-band'
+                  className={`flex aspect-[3/2] min-w-0 flex-col justify-between px-5 py-4 sm:aspect-square sm:p-5 xl:p-6 ${
+                    d.isToday ? 'bg-squash' : tone(i)
                   }`}
                 >
                   <span>
@@ -104,7 +104,9 @@ export function Location() {
   )
 }
 
-/** The checkerboard, right on phones (two across) and larger screens (four across) alike. */
-function dark(i: number) {
-  return [0, 2, 5, 7].includes(i)
+/** A true checkerboard in both layouts: two squares across on phones, four across on larger screens. */
+function tone(i: number) {
+  const phone = [0, 3, 4, 7].includes(i) ? 'bg-sage' : 'bg-band'
+  const wide = [0, 2, 5, 7].includes(i) ? 'sm:bg-sage' : 'sm:bg-band'
+  return `${phone} ${wide}`
 }

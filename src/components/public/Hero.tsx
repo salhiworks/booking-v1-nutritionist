@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { ArrowDown } from 'lucide-react'
 import { useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
 import { todayStatus } from '@/lib/openStatus'
-import { formatFee } from '@/lib/serviceFacts'
+import { formatFee, serviceFacts } from '@/lib/serviceFacts'
 import { mapsHref, telHref } from '@/lib/links'
 import { scrollThenFocus } from '@/lib/scrollFocus'
 import { images, type SiteImage } from '@/data/images'
@@ -17,9 +17,12 @@ export function Hero() {
   const { services, hours, blocked, timeZone } = useBusiness()
   const { address, phone } = useBusinessIdentity()
   // "Open today 9:00 AM – 5:00 PM" or "Closed now · Opens Monday at 9:00 AM", as a headline and its detail.
-  const today = todayStatus(hours, blocked, timeZone)?.match(/^(Open today|Closed now|Closed today)(?: · )?\s*(.*)$/)
+  const today = todayStatus(hours, blocked, timeZone)
+    ?.replace(/ (?=AM|PM)/g, '\u00a0')
+    .match(/^(Open today|Closed now|Closed today)(?: · )?\s*(.*)$/)
   const first = services[0]
   const price = first ? formatFee(first.price) : null
+  const { from, length } = serviceFacts(services)
 
   return (
     <section id="top" aria-labelledby="hero-title" className="scroll-mt-20">
@@ -31,7 +34,7 @@ export function Hero() {
           >
             Eat better on an ordinary Tuesday.
           </h1>
-          <p className="max-w-[26em] text-[17px] leading-snug text-ink lg:text-[clamp(16px,1.3vw,25px)]">
+          <p className="max-w-[26em] text-pretty text-[17px] leading-snug text-ink lg:text-[clamp(16px,1.3vw,25px)]">
             Talk with a nutritionist about your meals, your week and what you like to eat. No lectures.
           </p>
         </div>
@@ -49,7 +52,7 @@ export function Hero() {
         >
           <span className="square-fact text-on-primary">
             <span className="square-big">Book a session</span>
-            <ArrowDown strokeWidth={1.75} className="h-[clamp(32px,9vw,44px)] w-[clamp(32px,9vw,44px)] sm:h-10 sm:w-10 lg:h-[clamp(32px,3vw,56px)] lg:w-[clamp(32px,3vw,56px)]" aria-hidden="true" />
+            <ArrowDown strokeWidth={1.75} className="-mb-[0.5%] -ml-[4%] h-[clamp(34px,9.5vw,48px)] w-[clamp(34px,9.5vw,48px)] sm:h-11 sm:w-11 lg:h-[clamp(34px,3.1vw,60px)] lg:w-[clamp(34px,3.1vw,60px)]" aria-hidden="true" />
           </span>
         </a>
 
@@ -62,7 +65,7 @@ export function Hero() {
           )}
         </Fact>
 
-        <Fact area="first" tone="bg-squash">
+        <Fact area="first" tone="bg-band">
           {first && (
             <a href="#before" className="square-fact square-link hover:bg-ink/[0.06]">
               <span className="square-big">
@@ -78,7 +81,7 @@ export function Hero() {
           )}
         </Fact>
 
-        <Fact area="map" tone="bg-band">
+        <Fact area="map" tone="bg-sage">
           {address && (
             <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="square-fact square-link hover:bg-ink/[0.05]">
               <span className="square-big">{address}</span>
@@ -89,17 +92,41 @@ export function Hero() {
           )}
         </Fact>
 
-        <Fact area="call" tone="bg-sage" className="hidden lg:block">
+        <Fact area="call" tone="bg-squash" className="hidden lg:block">
           {phone && (
             <a href={telHref(phone)} className="square-fact square-link hover:bg-ink/[0.05]">
-              <span className="square-big tnum">{phone}</span>
+              <span className="square-big">
+                {phone.split(' ').map((part, i) => (
+                  <span key={i} className="whitespace-nowrap">
+                    {i ? ' ' : ''}
+                    {part}
+                  </span>
+                ))}
+              </span>
               <span className="square-small">Call to ask a question first</span>
             </a>
           )}
         </Fact>
 
-        <Fact area="rest-a" tone="bg-band" className="hidden lg:block" />
-        <Fact area="rest-b" tone="bg-squash" className="hidden lg:block" />
+        <Fact area="from" tone="bg-squash" className="hidden lg:block">
+          {from && services.length > 1 && (
+            <a href="#services" className="square-fact square-link hover:bg-ink/[0.05]">
+              <span className="square-big">Sessions from {from}</span>
+              <span className="square-small">
+                {length && <span className="tnum block font-semibold">{length}</span>}
+                <span className="underline decoration-1 underline-offset-4">See all {services.length}</span>
+              </span>
+            </a>
+          )}
+        </Fact>
+
+        {/* The empty plate of the brand mark: one quiet square. */}
+        <Fact area="plate" tone="bg-sage" className="hidden lg:block">
+          <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true" focusable="false">
+            <circle cx="50" cy="50" r="40" className="fill-paper" />
+            <circle cx="50" cy="50" r="27" fill="none" strokeWidth="0.6" className="stroke-ink/40" />
+          </svg>
+        </Fact>
 
         <Photo area="citrus" image={images.citrus} eager />
         <Photo area="egg" image={images.egg} eager />

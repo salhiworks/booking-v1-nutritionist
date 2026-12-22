@@ -347,11 +347,12 @@ export function Booking() {
                             <span className="tnum pt-0.5 text-[15px] text-ink-muted" aria-hidden="true">
                               {String(i + 1).padStart(2, '0')}
                             </span>
-                            <span className="min-w-0">
-                              <span className="block break-words text-[17px] font-semibold leading-snug text-ink">
+                            <span className="min-w-0 sm:flex sm:items-baseline sm:gap-3">
+                              <span className="block min-w-0 break-words text-[17px] font-semibold leading-snug text-ink sm:max-w-[70%]">
                                 <ServiceName name={s.name} />
                               </span>
-                              <span className="tnum mt-1 block text-[14px] text-ink-muted">
+                              <span className="leader hidden sm:block" aria-hidden="true" />
+                              <span className="tnum mt-1 block text-[15px] text-ink-muted sm:mt-0 sm:shrink-0">
                                 <span className="whitespace-nowrap">{s.duration_minutes} min</span>
                                 {p ? <span className="whitespace-nowrap"> · {p}</span> : null}
                               </span>

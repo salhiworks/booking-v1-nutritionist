@@ -53,6 +53,8 @@ html.dash {
     @apply font-display text-ink;
     line-height: 1.12;
   }
+  /* The display font's own figures hang below the line; prices, times and addresses read better standing on it. */
+  body { font-variant-numeric: lining-nums; }
   /* One clear focus style everywhere, never removed without a replacement. */
   :focus-visible {
     outline: 3px solid rgb(var(--focus));
@@ -103,6 +105,12 @@ html.dash {
     background: radial-gradient(circle at 1.25px 1.25px, rgb(var(--ink) / 0.6) 1px, transparent 1.4px) left bottom / 7px 3px repeat-x;
   }
 
+  /* A photo on white paper with its corners faded out, so the bowl stands on the page itself. */
+  .cut-out {
+    -webkit-mask-image: radial-gradient(circle closest-side, #000 82%, transparent);
+    mask-image: radial-gradient(circle closest-side, #000 82%, transparent);
+  }
+
   /* The table of squares in the hero. Each piece has a named place, per screen size. */
   .table-squares {
     @apply mx-auto grid w-full max-w-site;
@@ -110,9 +118,9 @@ html.dash {
     grid-template-areas: 'title title' 'citrus book' 'hours egg' 'nectarines first' 'map loaf';
   }
   .square { @apply relative aspect-square min-w-0; }
-  .square-fact { @apply flex h-full flex-col justify-between gap-3 p-4 text-ink sm:p-5 xl:p-6; }
-  .square-big { @apply break-words font-display text-[clamp(20px,6vw,30px)] leading-[1.12] sm:text-[clamp(20px,3.1vw,32px)] lg:text-[clamp(20px,1.95vw,38px)]; }
-  .square-small { @apply text-[15px] leading-snug sm:text-[15px] lg:text-[clamp(14px,1.12vw,21px)]; }
+  .square-fact { @apply flex h-full flex-col justify-between gap-3 p-5 text-ink xl:p-6; }
+  .square-big { @apply break-words font-display text-[clamp(19px,5.6vw,30px)] leading-[1.12] sm:text-[clamp(20px,3.1vw,32px)] lg:text-[clamp(20px,1.95vw,38px)]; }
+  .square-small { @apply text-[15px] leading-snug lg:text-[clamp(14px,1.12vw,21px)]; }
   .square-link { @apply transition-colors duration-150 focus-visible:outline-offset-[-6px]; }
   @media (min-width: 640px) {
     .table-squares {
@@ -123,7 +131,7 @@ html.dash {
   @media (min-width: 1024px) {
     .table-squares {
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      grid-template-areas: 'title title citrus hours nectarines rest-a' 'title title book egg first soup' 'loaf map cabbage call figs rest-b';
+      grid-template-areas: 'title title citrus hours nectarines from' 'title title book egg first soup' 'loaf map cabbage call figs plate';
     }
   }
 
@@ -140,8 +148,8 @@ html.dash {
   .bk-step.is-current .bk-step-no, .bk-step-no.is-done { @apply text-ink; }
   .bk-step.is-current .text-ink-muted, .bk-step:has(.is-done) .text-ink-muted { @apply text-ink; }
   .bk-step-title { @apply text-[26px] sm:text-[30px]; }
-  .bk-choices { @apply mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2; }
-  .bk-choice { @apply grid min-h-[84px] grid-cols-[1.75rem_minmax(0,1fr)_auto] items-start gap-3 border border-control bg-paper p-4 text-left transition-colors duration-150 hover:border-focus sm:p-5; }
+  .bk-choices { @apply mt-6 grid grid-cols-1 gap-2.5; }
+  .bk-choice { @apply grid min-h-[64px] grid-cols-[1.75rem_minmax(0,1fr)_auto] items-start gap-3 border border-control bg-paper p-4 text-left transition-colors duration-150 hover:border-focus sm:gap-4 sm:px-5; }
   .bk-choice > :first-child { @apply pt-0 font-display text-[20px] leading-[1.2] text-link; }
   .bk-radio { @apply mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
   .bk-radio.is-on { @apply border-focus; }
@@ -163,4 +171,4 @@ html.dash {
 }
 
 /* Numbers, minutes, prices and times line up. */
-.tnum { font-variant-numeric: tabular-nums; }
+.tnum { font-variant-numeric: lining-nums tabular-nums; }

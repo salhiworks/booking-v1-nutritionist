@@ -31,7 +31,7 @@ export function Services() {
             width={640}
             height={640}
             loading="lazy"
-            className="hidden aspect-square w-[34%] shrink-0 object-cover sm:block lg:w-full lg:max-w-[26rem]"
+            className="cut-out hidden aspect-square w-[34%] shrink-0 object-cover sm:block lg:w-full lg:max-w-[28rem]"
           />
         </div>
 
@@ -61,29 +61,28 @@ export function Services() {
               {services.map((s) => (
                 <li
                   key={s.id}
-                  className="grid grid-cols-1 items-end gap-x-10 gap-y-4 border-t border-line py-7 first:border-ink sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start lg:py-8"
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-5 border-t border-line py-7 first:border-ink sm:grid-cols-[fit-content(66%)_minmax(1.5rem,1fr)_auto_minmax(3.25rem,auto)_auto] sm:items-baseline sm:gap-x-3 lg:py-8"
                 >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5 sm:flex-nowrap">
-                      <h3 className="w-full min-w-0 break-words text-[25px] leading-[1.15] sm:w-auto sm:max-w-[72%] sm:shrink-0 lg:text-[clamp(26px,2.1vw,36px)]">
-                        <ServiceName name={s.name} />
-                      </h3>
-                      <span className="tnum order-1 shrink-0 whitespace-nowrap sm:order-2 lg:text-[18px]">{s.duration_minutes} min</span>
-                      <span className="leader order-2 sm:order-1" aria-hidden="true" />
-                      <span className="tnum order-3 shrink-0 whitespace-nowrap text-right font-semibold sm:min-w-[3.25rem] lg:text-[18px]">
-                        {formatFee(s.price) ?? 'Price on request'}
-                      </span>
-                    </div>
-                    {s.description && <p className="mt-2.5 max-w-[38rem] text-ink-muted">{s.description}</p>}
-                  </div>
+                  <h3 className="min-w-0 break-words text-[25px] leading-[1.15] lg:text-[clamp(26px,2.1vw,38px)]">
+                    <ServiceName name={s.name} />
+                  </h3>
+                  {/* Phones: minutes ..... price on their own line. Wider: after the name, on the same line. */}
+                  <p className="tnum order-1 col-span-2 mt-3 flex items-baseline gap-3 sm:order-none sm:contents lg:text-[18px]">
+                    <span className="whitespace-nowrap sm:order-1">{s.duration_minutes} min</span>
+                    <span className="leader" aria-hidden="true" />
+                    <span className="whitespace-nowrap font-semibold sm:order-1 sm:text-right">{formatFee(s.price) ?? 'Price on request'}</span>
+                  </p>
                   <button
                     type="button"
                     onClick={() => requestBooking({ serviceId: s.id })}
-                    className="btn-line w-full sm:w-[96px]"
+                    className="btn-line sm:order-1 sm:ml-7 sm:w-[96px]"
                     aria-label={`Book ${s.name}`}
                   >
                     Book
                   </button>
+                  {s.description && (
+                    <p className="order-2 col-span-2 mt-2 max-w-[38rem] text-pretty text-ink-muted sm:col-span-4">{s.description}</p>
+                  )}
                 </li>
               ))}
             </ul>

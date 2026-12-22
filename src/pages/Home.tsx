@@ -34,8 +34,8 @@ export default function Home() {
           <Hero />
           <Services />
           <BeforeYouCome />
-          <Booking />
           <Location />
+          <Booking />
         </main>
         <Footer />
       </BookingIntentProvider>

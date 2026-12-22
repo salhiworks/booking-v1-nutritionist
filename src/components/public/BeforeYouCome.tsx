@@ -58,15 +58,15 @@ export function BeforeYouCome() {
                     {i + 1}
                   </span>
                   <div className="min-w-0">
-                    <h3 className="text-[21px] leading-[1.2] sm:text-[23px]">{s.title}</h3>
-                    <p className="mt-1.5 text-ink-muted">{s.body}</p>
+                    <h3 className="text-balance text-[21px] leading-[1.2] sm:text-[23px]">{s.title}</h3>
+                    <p className="mt-1.5 text-pretty text-ink-muted">{s.body}</p>
                     {minutes && <p className="tnum mt-1.5 sm:hidden">{minutes[i]} min</p>}
                   </div>
                   {minutes && <p className="tnum hidden pl-4 pt-0.5 sm:block">{minutes[i]} min</p>}
                 </li>
               ))}
             </ol>
-            <p className="border-t border-ink pt-5 text-ink">
+            <p className="text-pretty border-t border-ink pt-5 text-ink">
               This is food coaching, not medical treatment. If you have a medical condition, talk to your doctor first.
             </p>
           </div>

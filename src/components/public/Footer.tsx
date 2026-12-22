@@ -21,7 +21,7 @@ export function Footer() {
           <div className="flex flex-col items-start">
             {address && (
               <a href={mapsHref(address)} target="_blank" rel="noreferrer" className={`${a} max-w-[18rem] break-words`}>
-                <span>
+                <span className="text-balance">
                   {address}
                   <span className="sr-only"> (opens Google Maps in a new tab)</span>
                 </span>
@@ -39,7 +39,7 @@ export function Footer() {
             )}
           </div>
           {groups.length > 0 && (
-            <ul className="max-w-[26rem] sm:pt-2.5">
+            <ul className="sm:pt-2.5">
               {groups.map((g) => (
                 <li key={g.label} className="flex flex-wrap items-baseline gap-x-3 pb-2.5">
                   <span>{g.label}</span>
