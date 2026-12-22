@@ -1,0 +1,130 @@
+import type { ReactNode } from 'react'
+import { ArrowDown } from 'lucide-react'
+import { useBusiness, useBusinessIdentity } from '@/hooks/useBusiness'
+import { todayStatus } from '@/lib/openStatus'
+import { formatFee } from '@/lib/serviceFacts'
+import { mapsHref, telHref } from '@/lib/links'
+import { scrollThenFocus } from '@/lib/scrollFocus'
+import { images, type SiteImage } from '@/data/images'
+import { ServiceName } from '@/components/ServiceName'
+
+/**
+ * The table of squares: a strict checkerboard, food seen from above on every other square and flat
+ * colour between. The colour squares hold what a visitor needs first; a fact the owner has not
+ * filled in leaves its square plain, so the table is always complete. Places: `.table-squares` in index.css.
+ */
+export function Hero() {
+  const { services, hours, blocked, timeZone } = useBusiness()
+  const { address, phone } = useBusinessIdentity()
+  // "Open today 9:00 AM – 5:00 PM" or "Closed now · Opens Monday at 9:00 AM", as a headline and its detail.
+  const today = todayStatus(hours, blocked, timeZone)?.match(/^(Open today|Closed now|Closed today)(?: · )?\s*(.*)$/)
+  const first = services[0]
+  const price = first ? formatFee(first.price) : null
+
+  return (
+    <section id="top" aria-labelledby="hero-title" className="scroll-mt-20">
+      <div className="table-squares">
+        <div className="flex flex-col justify-between gap-6 bg-squash p-5 sm:p-6 xl:p-8" style={{ gridArea: 'title' }}>
+          <h1
+            id="hero-title"
+            className="text-[clamp(46px,15.2vw,92px)] leading-[1.01] tracking-[-0.01em] sm:text-[clamp(44px,7.1vw,74px)] lg:text-[clamp(46px,4.75vw,96px)]"
+          >
+            Eat better on an ordinary Tuesday.
+          </h1>
+          <p className="max-w-[26em] text-[17px] leading-snug text-ink lg:text-[clamp(16px,1.3vw,25px)]">
+            Talk with a nutritionist about your meals, your week and what you like to eat. No lectures.
+          </p>
+        </div>
+
+        <a
+          href="#book"
+          onClick={(e) => {
+            const book = document.getElementById('book')
+            if (!book) return
+            e.preventDefault()
+            scrollThenFocus(book, document.getElementById('book-title'))
+          }}
+          className="square square-link group bg-primary text-on-primary hover:bg-primary-dark focus-visible:outline-on-primary"
+          style={{ gridArea: 'book' }}
+        >
+          <span className="square-fact text-on-primary">
+            <span className="square-big">Book a session</span>
+            <ArrowDown strokeWidth={1.75} className="h-[clamp(32px,9vw,44px)] w-[clamp(32px,9vw,44px)] sm:h-10 sm:w-10 lg:h-[clamp(32px,3vw,56px)] lg:w-[clamp(32px,3vw,56px)]" aria-hidden="true" />
+          </span>
+        </a>
+
+        <Fact area="hours" tone="bg-sage">
+          {today && (
+            <p className="square-fact">
+              <span className="square-big">{today[1]}</span>
+              <span className="square-small tnum">{today[2]}</span>
+            </p>
+          )}
+        </Fact>
+
+        <Fact area="first" tone="bg-squash">
+          {first && (
+            <a href="#before" className="square-fact square-link hover:bg-ink/[0.06]">
+              <span className="square-big">
+                <ServiceName name={first.name} />
+              </span>
+              <span className="square-small">
+                <span className="tnum block font-semibold">
+                  {first.duration_minutes} min{price ? ` · ${price}` : ''}
+                </span>
+                <span className="underline decoration-1 underline-offset-4">What it covers</span>
+              </span>
+            </a>
+          )}
+        </Fact>
+
+        <Fact area="map" tone="bg-band">
+          {address && (
+            <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="square-fact square-link hover:bg-ink/[0.05]">
+              <span className="square-big">{address}</span>
+              <span className="square-small underline decoration-1 underline-offset-4">
+                Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </span>
+            </a>
+          )}
+        </Fact>
+
+        <Fact area="call" tone="bg-sage" className="hidden lg:block">
+          {phone && (
+            <a href={telHref(phone)} className="square-fact square-link hover:bg-ink/[0.05]">
+              <span className="square-big tnum">{phone}</span>
+              <span className="square-small">Call to ask a question first</span>
+            </a>
+          )}
+        </Fact>
+
+        <Fact area="rest-a" tone="bg-band" className="hidden lg:block" />
+        <Fact area="rest-b" tone="bg-squash" className="hidden lg:block" />
+
+        <Photo area="citrus" image={images.citrus} eager />
+        <Photo area="egg" image={images.egg} eager />
+        <Photo area="nectarines" image={images.nectarines} />
+        <Photo area="loaf" image={images.loaf} />
+        <Photo area="soup" image={images.soup} className="hidden lg:block" />
+        <Photo area="cabbage" image={images.cabbage} className="hidden lg:block" />
+        <Photo area="figs" image={images.figs} className="hidden lg:block" />
+      </div>
+    </section>
+  )
+}
+
+function Fact({ area, tone, className = '', children }: { area: string; tone: string; className?: string; children?: ReactNode }) {
+  return (
+    <div className={`square ${tone} ${className}`} style={{ gridArea: area }}>
+      {children}
+    </div>
+  )
+}
+
+function Photo({ area, image, eager = false, className = '' }: { area: string; image: SiteImage; eager?: boolean; className?: string }) {
+  return (
+    <div className={`square bg-band ${className}`} style={{ gridArea: area }}>
+      <img src={image.src} alt={image.alt} width={560} height={560} loading={eager ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover" />
+    </div>
+  )
+}
