@@ -76,9 +76,9 @@ html.dash {
 @layer components {
   /* The page is laid like the table in the hero: six equal columns from edge to edge. Text keeps `edge` from the sides. */
   .six { @apply mx-auto grid w-full max-w-site grid-cols-1 lg:grid-cols-6; }
-  .edge { @apply px-5 sm:px-6 xl:px-8; }
-  .edge-r { @apply px-5 sm:px-6 lg:pl-0 xl:pr-8; }
-  .wrap { @apply mx-auto w-full max-w-site px-5 sm:px-6 xl:px-8; }
+  .edge { @apply px-5 xl:px-8; }
+  .edge-r { @apply px-5 lg:pl-0 xl:pr-8; }
+  .wrap { @apply mx-auto w-full max-w-site px-5 xl:px-8; }
   .caps { @apply text-[13px] font-semibold; }
   .title { @apply text-balance text-[40px] leading-[1.05] sm:text-[48px] lg:text-[clamp(44px,3.9vw,72px)]; }
 
@@ -101,7 +101,7 @@ html.dash {
 
   /* The dotted leader of a recipe index: name ......... minutes and price. */
   .leader {
-    @apply mb-[0.3em] h-[3px] min-w-[1.5rem] flex-1 self-end;
+    @apply h-[3px] min-w-[1.5rem] flex-1 self-baseline;
     background: radial-gradient(circle at 1.25px 1.25px, rgb(var(--ink) / 0.6) 1px, transparent 1.4px) left bottom / 7px 3px repeat-x;
   }
 
@@ -117,9 +117,12 @@ html.dash {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: 'title title' 'citrus book' 'hours egg' 'nectarines first' 'map loaf';
   }
-  .square { @apply relative aspect-square min-w-0; }
-  .square-fact { @apply flex h-full flex-col justify-between gap-3 p-5 text-ink xl:p-6; }
+  /* The photo in each row makes the row square; a colour square beside it may grow for very long text. */
+  .square { @apply relative flex min-w-0; place-self: stretch; }
+  .square-fact { @apply flex min-w-0 flex-1 flex-col justify-between gap-3 p-5 text-ink xl:p-6; }
   .square-big { @apply break-words font-display text-[clamp(19px,5.6vw,30px)] leading-[1.12] sm:text-[clamp(20px,3.1vw,32px)] lg:text-[clamp(20px,1.95vw,38px)]; }
+  /* A long address or session name still fits its square. */
+  .square-big.is-long { @apply text-[clamp(15px,4.3vw,22px)] leading-[1.2] sm:text-[clamp(15px,2.3vw,24px)] lg:text-[clamp(15px,1.4vw,27px)]; }
   .square-small { @apply text-[15px] leading-snug lg:text-[clamp(14px,1.12vw,21px)]; }
   .square-link { @apply transition-colors duration-150 focus-visible:outline-offset-[-6px]; }
   @media (min-width: 640px) {
@@ -151,7 +154,7 @@ html.dash {
   .bk-choices { @apply mt-6 grid grid-cols-1 gap-2.5; }
   .bk-choice { @apply grid min-h-[64px] grid-cols-[1.75rem_minmax(0,1fr)_auto] items-start gap-3 border border-control bg-paper p-4 text-left transition-colors duration-150 hover:border-focus sm:gap-4 sm:px-5; }
   .bk-choice > :first-child { @apply pt-0 font-display text-[20px] leading-[1.2] text-link; }
-  .bk-radio { @apply mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
+  .bk-radio { @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-control bg-paper; }
   .bk-radio.is-on { @apply border-focus; }
   .bk-radio.is-on::after { content: ''; @apply h-3 w-3 rounded-full bg-focus; }
   .bk-day { @apply flex min-h-[84px] w-[72px] shrink-0 snap-start flex-col items-center justify-center border border-control bg-paper text-center text-ink transition-colors duration-150 hover:border-focus; }

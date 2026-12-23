@@ -39,7 +39,7 @@ export function BeforeYouCome() {
             className="absolute inset-0 h-full w-full object-cover"
           />
         </div>
-        <div className="px-5 py-16 sm:px-6 sm:py-20 lg:col-span-3 lg:py-24 lg:pl-12 xl:pl-16 xl:pr-8">
+        <div className="px-5 py-16 sm:py-20 lg:col-span-3 lg:py-24 lg:pl-12 xl:pl-16 xl:pr-8">
           <div className="lg:max-w-[42rem]">
             <h2 id="before-title" className="title">
               What a first session covers

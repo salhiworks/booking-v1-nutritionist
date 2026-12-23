@@ -10,7 +10,7 @@ export function Location() {
   const { address, phone, email } = useBusinessIdentity()
   return (
     <section id="location" aria-labelledby="location-title" className="scroll-mt-16 border-t border-line">
-      <div className="six gap-y-10 py-16 sm:py-20 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-8 lg:py-28">
+      <div className="six gap-y-10 pb-6 pt-16 sm:pb-8 sm:pt-20 lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-y-8 lg:pb-10 lg:pt-28">
         <h2 id="location-title" className="edge title lg:col-span-2">
           Hours and location
         </h2>
@@ -56,17 +56,17 @@ export function Location() {
         </div>
 
         {!loading && (
-          <div className="edge lg:col-span-2">
+          <div className="edge grid grid-cols-1 items-start gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1 lg:content-start">
             {address && (
-              <>
+              <div>
                 <p className="max-w-[20rem] break-words font-display text-[25px] leading-[1.25] lg:text-[clamp(22px,1.95vw,36px)]">{address}</p>
                 <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link mt-1 inline-flex min-h-[44px] items-center">
                   Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
                 </a>
-              </>
+              </div>
             )}
             {(phone || email) && (
-              <div className="mt-4 flex flex-col items-start">
+              <div className="flex flex-col items-start sm:-mt-2 lg:mt-0">
                 {phone && (
                   <a href={telHref(phone)} className="tnum inline-flex min-h-[44px] items-center text-[18px] decoration-1 underline-offset-4 hover:underline" aria-label={`Call ${phone}`}>
                     {phone}
@@ -80,7 +80,7 @@ export function Location() {
               </div>
             )}
             {closures.length > 0 && (
-              <div className="mt-6 max-w-[24rem]">
+              <div className="mt-2 max-w-[24rem]">
                 <h3 className="text-[20px]">Also closed</h3>
                 <ul className="mt-2">
                   {closures.map((b) => (

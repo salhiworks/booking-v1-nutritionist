@@ -18,12 +18,16 @@ export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className="scroll-mt-20">
       <div className="six gap-y-10 py-16 sm:py-20 lg:py-28">
-        <div className="edge flex items-start justify-between gap-6 lg:col-span-2 lg:flex-col">
+        <div className="edge flex items-start justify-between gap-6 lg:col-span-2 lg:flex-col lg:justify-start lg:gap-12">
           <div>
             <h2 id="services-title" className="title">
               Sessions and prices
             </h2>
-            <p className="mt-5 max-w-[24rem] text-ink-muted">New here? Start with the first one. Come back for the others when you know what you need.</p>
+            {(setup === 'loading' || services.length > 1) && (
+              <p className="mt-5 max-w-[24rem] text-ink-muted">
+                New here? Start with the first one. Come back for the others when you know what you need.
+              </p>
+            )}
           </div>
           <img
             src={images.chickpeas.src}
@@ -31,7 +35,9 @@ export function Services() {
             width={640}
             height={640}
             loading="lazy"
-            className="cut-out hidden aspect-square w-[34%] shrink-0 object-cover sm:block lg:w-full lg:max-w-[28rem]"
+            className={`cut-out hidden aspect-square w-[34%] shrink-0 object-cover sm:block lg:w-full lg:max-w-[28rem] ${
+              setup !== 'loading' && services.length < 3 ? 'lg:hidden' : ''
+            }`}
           />
         </div>
 

@@ -27,7 +27,7 @@ export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="scroll-mt-20">
       <div className="table-squares">
-        <div className="flex flex-col justify-between gap-6 bg-squash p-5 sm:p-6 xl:p-8" style={{ gridArea: 'title' }}>
+        <div className="flex flex-col justify-between gap-6 bg-squash p-5 xl:p-8" style={{ gridArea: 'title' }}>
           <h1
             id="hero-title"
             className="text-[clamp(46px,15.2vw,92px)] leading-[1.01] tracking-[-0.01em] sm:text-[clamp(44px,7.1vw,74px)] lg:text-[clamp(46px,4.75vw,96px)]"
@@ -68,7 +68,7 @@ export function Hero() {
         <Fact area="first" tone="bg-band">
           {first && (
             <a href="#before" className="square-fact square-link hover:bg-ink/[0.06]">
-              <span className="square-big">
+              <span className={big(first.name)}>
                 <ServiceName name={first.name} />
               </span>
               <span className="square-small">
@@ -84,7 +84,7 @@ export function Hero() {
         <Fact area="map" tone="bg-sage">
           {address && (
             <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="square-fact square-link hover:bg-ink/[0.05]">
-              <span className="square-big">{address}</span>
+              <span className={big(address)}>{address}</span>
               <span className="square-small underline decoration-1 underline-offset-4">
                 Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>
               </span>
@@ -92,7 +92,7 @@ export function Hero() {
           )}
         </Fact>
 
-        <Fact area="call" tone="bg-squash" className="hidden lg:block">
+        <Fact area="call" tone="bg-squash" className="hidden lg:flex">
           {phone && (
             <a href={telHref(phone)} className="square-fact square-link hover:bg-ink/[0.05]">
               <span className="square-big">
@@ -108,10 +108,10 @@ export function Hero() {
           )}
         </Fact>
 
-        <Fact area="from" tone="bg-squash" className="hidden lg:block">
+        <Fact area="from" tone="bg-squash" className="hidden lg:flex">
           {from && services.length > 1 && (
             <a href="#services" className="square-fact square-link hover:bg-ink/[0.05]">
-              <span className="square-big">Sessions from {from}</span>
+              <span className="square-big">{from.startsWith('$') ? `Sessions from ${from}` : 'Sessions and prices'}</span>
               <span className="square-small">
                 {length && <span className="tnum block font-semibold">{length}</span>}
                 <span className="underline decoration-1 underline-offset-4">See all {services.length}</span>
@@ -121,7 +121,7 @@ export function Hero() {
         </Fact>
 
         {/* The empty plate of the brand mark: one quiet square. */}
-        <Fact area="plate" tone="bg-sage" className="hidden lg:block">
+        <Fact area="plate" tone="bg-sage" className="hidden lg:flex">
           <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden="true" focusable="false">
             <circle cx="50" cy="50" r="40" className="fill-paper" />
             <circle cx="50" cy="50" r="27" fill="none" strokeWidth="0.6" className="stroke-ink/40" />
@@ -132,12 +132,17 @@ export function Hero() {
         <Photo area="egg" image={images.egg} eager />
         <Photo area="nectarines" image={images.nectarines} />
         <Photo area="loaf" image={images.loaf} />
-        <Photo area="soup" image={images.soup} className="hidden lg:block" />
-        <Photo area="cabbage" image={images.cabbage} className="hidden lg:block" />
-        <Photo area="figs" image={images.figs} className="hidden lg:block" />
+        <Photo area="soup" image={images.soup} className="hidden lg:flex" />
+        <Photo area="cabbage" image={images.cabbage} className="hidden lg:flex" />
+        <Photo area="figs" image={images.figs} className="hidden lg:flex" />
       </div>
     </section>
   )
+}
+
+/** Long text steps down a size so the square stays a square. */
+function big(text: string) {
+  return `square-big ${text.length > 42 ? 'is-long' : ''}`
 }
 
 function Fact({ area, tone, className = '', children }: { area: string; tone: string; className?: string; children?: ReactNode }) {
@@ -150,7 +155,7 @@ function Fact({ area, tone, className = '', children }: { area: string; tone: st
 
 function Photo({ area, image, eager = false, className = '' }: { area: string; image: SiteImage; eager?: boolean; className?: string }) {
   return (
-    <div className={`square bg-band ${className}`} style={{ gridArea: area }}>
+    <div className={`square aspect-square bg-band ${className}`} style={{ gridArea: area }}>
       <img src={image.src} alt={image.alt} width={560} height={560} loading={eager ? 'eager' : 'lazy'} className="absolute inset-0 h-full w-full object-cover" />
     </div>
   )
