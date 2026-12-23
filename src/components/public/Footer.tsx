@@ -41,9 +41,9 @@ export function Footer() {
           {groups.length > 0 && (
             <ul className="sm:pt-2.5">
               {groups.map((g) => (
-                <li key={g.label} className="flex flex-wrap items-baseline gap-x-3 pb-2.5">
-                  <span>{g.label}</span>
-                  <span className="leader" aria-hidden="true" />
+                <li key={g.label} className="flex items-baseline gap-x-2 pb-2.5 text-[14px] min-[360px]:gap-x-3 min-[360px]:text-[16px]">
+                  <span className="min-w-0">{g.label}</span>
+                  <span className="leader min-w-0" aria-hidden="true" />
                   <span className="tnum whitespace-nowrap">{g.hours}</span>
                 </li>
               ))}

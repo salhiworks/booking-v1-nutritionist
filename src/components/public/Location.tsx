@@ -58,7 +58,7 @@ export function Location() {
         {!loading && (
           <div className="edge grid grid-cols-1 items-start gap-x-8 gap-y-4 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-1 lg:content-start">
             {address && (
-              <div>
+              <div className="sm:row-span-2 lg:row-span-1">
                 <p className="max-w-[20rem] break-words font-display text-[25px] leading-[1.25] lg:text-[clamp(22px,1.95vw,36px)]">{address}</p>
                 <a href={mapsHref(address)} target="_blank" rel="noreferrer" className="link mt-1 inline-flex min-h-[44px] items-center">
                   Get directions<span className="sr-only"> (opens Google Maps in a new tab)</span>

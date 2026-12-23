@@ -114,7 +114,7 @@ export function Hero() {
               <span className="square-big">{from.startsWith('$') ? `Sessions from ${from}` : 'Sessions and prices'}</span>
               <span className="square-small">
                 {length && <span className="tnum block font-semibold">{length}</span>}
-                <span className="underline decoration-1 underline-offset-4">See all {services.length}</span>
+                <span className="underline decoration-1 underline-offset-4">See all {services.length} sessions</span>
               </span>
             </a>
           )}
