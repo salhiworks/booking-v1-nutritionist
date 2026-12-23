@@ -19,7 +19,7 @@ export const images = {
   soup: { src: asset('/images/soup.webp'), alt: 'A bowl of yellow soup with leaves and seeds on top' },
   cabbage: { src: asset('/images/cabbage.webp'), alt: 'A red cabbage cut in half' },
   figs: { src: asset('/images/figs.webp'), alt: 'A bowl of ripe figs' },
-  chickpeas: { src: asset('/images/chickpeas.webp'), alt: 'A bowl of dried chickpeas' },
+  hazelnuts: { src: asset('/images/hazelnuts.webp'), alt: 'A white bowl full of peeled hazelnuts' },
   tomatoes: {
     src: asset('/images/tomatoes.webp'),
     srcSet: `${asset('/images/tomatoes-720.webp')} 720w, ${asset('/images/tomatoes.webp')} 1120w`,

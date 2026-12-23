@@ -30,8 +30,8 @@ export function Services() {
             )}
           </div>
           <img
-            src={images.chickpeas.src}
-            alt={images.chickpeas.alt}
+            src={images.hazelnuts.src}
+            alt={images.hazelnuts.alt}
             width={640}
             height={640}
             loading="lazy"

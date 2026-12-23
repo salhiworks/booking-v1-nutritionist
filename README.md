@@ -128,7 +128,7 @@ use). Thank you to the photographers:
 - First screen, loaf of bread: [Christopher Bill](https://unsplash.com/photos/brown-bread-on-brown-wooden-table-7f7whuMr4Sg)
 - First screen, halved red cabbage: [Mustafa akın](https://unsplash.com/photos/halved-red-cabbage-on-red-background-dUSXPTN6pxM)
 - First screen, bowl of figs: [NordWood Themes](https://unsplash.com/photos/LYnnqj_HHB8)
-- Sessions, bowl of chickpeas: [Monaz Hastam](https://unsplash.com/photos/bowl-of-dried-chickpeas-on-a-white-background-nVcRfPofw0A)
+- Sessions, bowl of hazelnuts: [Monaz Hastam](https://unsplash.com/photos/bowl-of-dried-chickpeas-on-a-white-background-nVcRfPofw0A)
 - What a first session covers, tomatoes: [Kate Laine](https://unsplash.com/photos/a-group-of-tomatoes-sitting-on-top-of-a-table-RLz36qU7_OQ)
 - Hours and location, orange squash: [Ilze Lucero](https://unsplash.com/photos/orange-squash-dIBX5YoGVgA)
 
